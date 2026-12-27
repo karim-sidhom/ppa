@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salaire équivalent PPA</title>
-<meta name="claude:search" content="Calculateur qui convertit un salaire d'un pays vers un autre, dans la monnaie locale, à pouvoir d'achat égal (PPA). On choisit deux pays et un montant, puis on lit l'équivalent et la liste de tous les pays, en arabe, français, anglais ou chinois, avec drapeaux et symboles des monnaies. Style luxueux bleu roi et or, rosace gravée façon billet de banque. Autres noms : convertisseur de salaire, comparateur de salaires, PPP salary calculator.">
+<meta name="claude:search" content="Calculateur qui convertit un salaire d'un pays vers un autre, dans la monnaie locale, à pouvoir d'achat égal (PPA). On choisit deux pays et un montant, puis on lit l'équivalent, le revenu moyen d'un métier sur place, 45 prix courants (pain, sandwich, café, loyer, transport, santé) dans les deux monnaies et la liste de tous les pays, en arabe, français, anglais ou chinois, avec drapeaux et symboles des monnaies. Style luxueux bleu roi et or, rosace gravée façon billet de banque. Autres noms : convertisseur de salaire, comparateur de salaires, PPP salary calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Serif+SC&display=swap">
 <style>
 /* Une seule palette, volontairement identique en thème clair et sombre */
@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);o
 button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0}
 button{cursor:pointer}
 h1,h2{font-family:var(--didot);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1,h2,.money input,#res,.row b{font-optical-sizing:none!important;font-variation-settings:"opsz" 7!important}
+h1,h2,.money input,#res,#rv,.row b{font-optical-sizing:none!important;font-variation-settings:"opsz" 7!important}
 :lang(ar) :is(h1,h2){line-height:1.35}
 #lang{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:18px}
 #lang button{min-height:44px;padding:0;color:var(--soft);font-family:var(--sans);border-bottom:1px solid transparent}
@@ -27,13 +27,13 @@ h1,h2,.money input,#res,.row b{font-optical-sizing:none!important;font-variation
 </head>
 <body>
 <style>
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 45%,#15439a,#071a3d 72%)}
+.hero{position:relative;overflow:clip;background:radial-gradient(120% 90% at 75% 45%,#15439a,#071a3d 72%)}
 .hero .in{position:relative;padding-block:clamp(28px,5vw,56px) clamp(36px,6vw,72px)}
 #ros{position:absolute;width:min(920px,190vw);aspect-ratio:1;inset-inline-end:max(-300px,-62vw);top:50%;transform:translateY(-46%);fill:none;stroke:var(--metal);stroke-width:.5;opacity:.2;pointer-events:none}
 h1{font-size:clamp(32px,5vw,48px);margin-bottom:clamp(28px,5vw,52px)}
 .duo{display:grid;gap:22px}
 .lab{display:block;color:var(--soft);font-size:15px;margin-bottom:2px}
-.pick{display:flex;align-items:center;gap:12px;min-height:48px;padding:0;font-size:19px;font-weight:500;text-align:start}
+.pick{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:48px;padding:0;font-size:19px;font-weight:500;text-align:start}
 .pick svg{width:12px;stroke:var(--metal);fill:none;stroke-width:1.5;transition:transform .2s}
 .pick:hover svg{transform:translateY(2px)}
 .money{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--metal);font-family:var(--didot);line-height:1.1}
@@ -50,6 +50,27 @@ h1{font-size:clamp(32px,5vw,48px);margin-bottom:clamp(28px,5vw,52px)}
 #res{background:linear-gradient(170deg,#fff3c4 10%,#e8c25a 48%,#c8942b 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #res i{font:400 .36em var(--sans);color:var(--metal);margin-inline-start:.35em}
 #say{margin:0;font-size:17px;max-width:46ch}
+.ref{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+#rv{margin:2px 0 6px;font-family:var(--didot);font-size:38px;line-height:1.1}
+#rv i{font:400 .55em var(--sans);color:var(--metal);margin-inline-start:.4em}
+#rv small,#rd{font:400 15px/1.5 var(--sans);color:var(--soft)}
+#rv small{display:block;margin-top:4px}
+#rd{margin:0;color:var(--ink)}
+.prix{margin-top:clamp(36px,6vw,64px)}
+.prix h2{font-size:clamp(26px,3.4vw,34px)}
+.prix table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+.prix th,.prix td{padding:11px 0;border-bottom:1px solid var(--line);text-align:end;vertical-align:baseline;font-weight:400}
+.prix th+*{padding-inline-start:14px}.prix td+td{padding-inline-start:14px}
+.prix tr>:first-child{text-align:start;width:42%}
+.prix tbody th small{color:var(--soft);font-size:14px;white-space:nowrap}
+.prix thead th{border-color:var(--metal);font-size:15px;line-height:1.3;vertical-align:bottom}
+.prix thead .flag{display:block;margin:0 0 6px auto}[dir=rtl] .prix thead .flag{margin:0 auto 6px 0}
+.prix td{font-size:18px;white-space:nowrap}.prix td i{font-style:normal;font-size:14px;color:var(--metal);margin-inline-start:5px}
+.prix td{font-size:21px;line-height:1.25}.prix td small{display:block;font-size:14px;color:var(--soft)}.prix td small i{font-size:13px;color:inherit}
+.prix .g th{padding:30px 0 8px;font-family:var(--didot);font-size:24px;line-height:1.2;color:var(--metal);border-color:var(--metal)}
+.prix thead th{position:sticky;top:0;z-index:2;background:#0b2658;padding-top:10px}
+@media(max-width:480px){.prix td{font-size:18px}.prix td small{font-size:13px}.prix tr>:first-child{width:auto}.prix td i{margin-inline-start:3px}.prix tbody th{overflow-wrap:break-word}}
+.prix .n{margin:14px 0 0;font-size:14px;max-width:70ch}.prix .n a{color:inherit}
 @media(min-width:860px){.duo{grid-template-columns:minmax(0,4fr) 52px minmax(0,7fr);gap:44px;align-items:start}.sw{flex-direction:column;align-self:stretch}.sw::before,.sw::after{width:1px;height:auto}}
 </style>
 <section class="hero">
@@ -69,8 +90,14 @@ h1{font-size:clamp(32px,5vw,48px);margin-bottom:clamp(28px,5vw,52px)}
         <button class="pick" id="b" type="button" aria-haspopup="dialog"></button>
         <p id="res"></p>
         <p id="say" aria-live="polite"></p>
+        <div class="ref"><span class="lab" data-t="avg">Revenu moyen sur place</span>
+          <button class="pick" id="j" type="button" aria-haspopup="dialog"></button>
+          <p id="rv"></p><p id="rd"></p></div>
       </div>
     </div>
+    <div class="prix"><h2 data-t="ph">Les prix du quotidien, côte à côte</h2>
+      <table><thead id="ph"></thead><tbody id="pb"></tbody></table>
+      <p class="n"><span data-t="pn"></span> <a href="https://livingcost.org/cost">livingcost.org</a></p></div>
   </div>
 </section>
 
@@ -94,7 +121,7 @@ footer a{color:inherit}
   <p class="n" data-t="tap">Touchez un pays pour le comparer.</p>
   <ul id="all"></ul>
 </div></section>
-<footer><div class="in"><span data-t="src">Source : FMI,</span> <a data-t="ppp" href="https://www.imf.org/external/datamapper/PPPEX@WEO">PPA 2026</a></div></footer>
+<footer><div class="in"><span data-t="src">Source : FMI,</span> <a data-t="ppp" href="https://www.imf.org/external/datamapper/PPPEX@WEO">PPA 2026</a> · <a href="https://ilostat.ilo.org/topics/wages/">ILOSTAT</a></div></footer>
 
 <style>
 dialog{width:min(460px,100vw - 24px);height:min(680px,100dvh - 40px);padding:0;border:1px solid var(--metal);background:var(--bg);color:var(--ink);overflow:hidden}
@@ -147,9 +174,72 @@ en:{DZ:"Algeria",DE:"Germany",SA:"Saudi Arabia",BE:"Belgium",CA:"Canada",CN:"Chi
 zh:{DZ:"阿尔及利亚",DE:"德国",SA:"沙特阿拉伯",BE:"比利时",CA:"加拿大",CN:"中国",EG:"埃及",AE:"阿联酋",ES:"西班牙",US:"美国",FR:"法国",IN:"印度",IT:"意大利",JP:"日本",KW:"科威特",LY:"利比亚",MA:"摩洛哥",NL:"荷兰",PT:"葡萄牙",QA:"卡塔尔",GB:"英国",SE:"瑞典",CH:"瑞士",TN:"突尼斯",TR:"土耳其"}
 };
 const SYM={ar:{TND:"د.ت",DZD:"د.ج",SAR:"ر.س",EGP:"ج.م",AED:"د.إ",KWD:"د.ك",LYD:"د.ل",MAD:"د.م",QAR:"ر.ق"},en:{CAD:"CA$"},zh:{CAD:"CA$"}};
+// prix moyens en dollars (livingcost.org, 21 juin 2026), dans l'ordre de PROD ; null = pas de prix fiable
+const PX={
+DZ:[2.87,22.4,4.11,.95,.62,.18,.92,1.25,1.54,8.57,4.25,15.3,3.01,3.01,1.38,.85,.62,.53,.21,1.1,4.27,2.7,1.13,1.66,14.6,2.76,33.6,68.8,21.1,4.26,.25,8.15,4.24,.32,146,100,319,202,25.2,38.7,15.9,1420,919,91,4244],
+FR:[17.5,67.6,13.1,4.08,3.44,2.13,1.43,2.55,4.58,18.8,14.2,22.9,3.19,2.39,3.08,3.79,2.2,2.43,.57,2.69,8.25,4.35,2.49,2.81,29.6,20.4,104,110,38.6,13.7,2.24,63.8,22.2,2.08,895,700,1771,1432,131,201,34.2,6560,4599,916,14620],
+TN:[3.8,19.2,5.26,.96,.7,.23,.5,1.58,1.57,11.5,5.87,14.6,2.01,3.39,1.09,.75,.79,.68,.21,1.06,3.2,3.2,1.45,1.11,18.3,2.99,44.9,103,30.4,5.61,.32,12.3,3.3,.86,215,151,409,275,33.7,52,19,1110,651,103,3214],
+DE:[16.3,73.6,12.7,4.13,3.48,2.2,1.36,3.45,3.89,15,11.6,22.6,3.3,2.14,2.35,4.12,1.54,1.41,.73,2.21,10.3,2.97,1.77,1.93,70.4,19.4,94.8,105,42.3,14.6,3.84,67.9,27.5,2.09,869,672,1728,1351,175,269,45.3,6140,4063,538,16025],
+SA:[6.48,42.4,7.54,3.51,.8,1,1.63,2.14,2.52,7.79,8.31,13.6,2.17,1.73,1.78,1.57,1.21,1.37,.36,2.19,3.84,4.15,2.08,3.46,42.1,6.33,49.7,93.9,87.1,14,1.13,48.7,17.9,.6,659,489,1339,791,57.9,88.8,70.5,2688,1469,492,10085],
+BE:[21.5,92.1,13.1,4.19,3.33,2.63,1.28,2.29,4.02,15,12.1,20.5,2.92,2.36,2.55,3.1,2.35,1.85,.69,2.93,11.4,4.36,2.28,2.93,32.2,20.6,102,104,42.5,14.9,3.1,55.2,27.1,1.96,847,735,1479,1222,137,211,51.6,4264,3147,883,18519],
+CA:[16.6,66.2,10.7,3.87,2.04,2.51,2.24,3.11,3.5,12,12,15.3,3.85,1.41,3.72,3.8,2.44,2.33,1.08,2.17,9.55,4.64,2.93,2.33,75.3,18.3,55.7,90.2,39.2,11.7,2.59,82.6,15.7,1.15,1176,1014,2056,1715,87.5,134,53.2,5101,4393,759,14602],
+CN:[3.15,21.8,5.04,2.84,.51,1.68,1.78,1.01,1.59,13.2,3.58,11,1.81,1.25,1.49,1.27,.76,.92,.39,1.27,5.2,4.85,1.53,1.74,34.5,5.76,46.5,73.8,39.7,6.26,.37,20.7,4.21,1.19,316,209,687,419,35.8,55.1,11,4148,2286,479,17696],
+EG:[4.26,18.1,4.75,1.42,.35,.6,.85,.6,1.29,3.5,4.21,8.63,1.52,.69,.5,.39,.36,.38,.14,.69,1.75,2.04,.93,.78,9.08,2.13,28.7,103,17.5,3.35,.26,9.89,3.05,.37,145,102,323,185,12.3,18.9,11.9,949,661,87,2186],
+ES:[16.4,57.4,11.7,2.74,2.65,1.51,1.22,1.59,3.6,15.6,8.8,17,2.68,2.18,2.2,2.72,1.93,2.11,.55,2.4,9.57,3.59,2.01,2.31,72.1,15.2,88.2,97.2,48.6,9.96,1.91,34.7,17.3,1.74,980,757,1688,1251,94.1,145,32.2,4946,3068,568,10763],
+AE:[9.71,57.9,9.16,5.46,1.22,1.41,1.81,2.03,3.19,11.1,8.45,10.9,2.4,1.82,1.79,1.4,1.11,1.03,.4,2.18,7.53,5.64,3.35,3.04,67.5,9.64,67.3,100,74.6,13.9,1.6,59,9,.82,1662,1115,3230,2498,122,188,91.1,6089,4089,666,13313],
+IN:[2.81,13.4,3.94,1.9,.41,.48,.66,.68,.95,5.01,3.09,5.71,1.97,.68,1.06,.5,.35,.4,.2,.96,1.62,2.68,1.6,.77,15.7,2.47,23.8,45.1,16.7,3.49,.33,9.4,3.12,1.07,184,121,529,294,25.3,38.8,7.48,1729,868,70.1,2142],
+US:[19.8,77,11.7,5.44,2.76,3.58,1.11,4.47,4.73,13.2,12.3,17.3,5.06,1.82,4.57,4.83,2.88,2.97,1.52,2.75,10.5,6.66,4.59,2.24,127,22.1,55.3,94.7,52.6,14.7,2.34,71.1,18,1.02,1682,1337,2997,2414,130,200,68.9,4871,3394,1520,20019],
+IT:[18.3,71.3,12.1,2.12,3.04,2.22,1.64,2.75,4.37,16.9,12.3,20.2,2.58,2.26,2.7,3.37,1.93,1.87,.36,2.46,11.5,3.57,2.43,2.23,95.4,17.3,89.9,101,58.4,10.6,1.92,43.9,20.7,2.03,834,613,1556,1097,130,201,30.4,4759,2544,564,11665],
+JP:[6.36,33.4,4.84,2.99,1.16,1.4,1.4,4.22,2.01,11.3,6.17,20,4.53,2.33,3.67,4.68,2.55,2.59,.55,1.34,9.68,3.41,1.29,1.53,34.1,15.4,45,56,51.5,11.7,1.59,59.9,23.9,1.05,528,347,1147,693,90.7,140,30.9,5087,2842,448,13117],
+KW:[12.9,69.1,8.92,5.85,.72,1.51,1.62,1.94,2.12,4.71,6.77,10.3,2.45,1.91,1.83,1.52,1.35,1.47,.35,1.72,6.23,5.56,3.32,3.97,78.6,8,37.5,99.1,124,11.3,.8,48.4,30.6,.35,828,562,1929,1340,40.3,62,30.2,6211,2373,303,9188],
+LY:[3.11,11.6,2.71,.48,.46,.2,.84,1.14,1.27,4.77,3,10,2.04,1.46,.82,.57,.7,.53,.13,1.57,4.84,.99,.56,.64,30.4,1.7,23.9,47.8,17.5,4.02,.54,31.3,7.17,null,191,97.2,393,208,20.1,31.4,22.4,528,219,57.8,865],
+MA:[4.28,27.8,7.04,1.88,.86,.7,.94,1.76,1.95,10.8,6.5,11.8,1.51,1.39,.84,.82,.71,.77,.4,1.39,5.93,3.71,1.28,2.05,28.9,4.96,43.2,85,27.6,6.55,.57,21,6.03,1.5,371,227,739,443,28.1,42.9,38.7,1573,939,156,5406],
+NL:[21.8,89.6,14.5,4.4,3.8,2.39,1.45,2.81,5.01,14.6,14.4,18.4,2.92,2.56,2.2,4.28,1.97,2.03,.75,3.56,6.28,4.5,1.89,2.92,60.5,24.6,94.3,107,44.5,16,3.66,102,30.4,2.36,1453,1172,2668,2061,166,256,52.2,6609,4936,2205,11192],
+PT:[12.9,49.2,9.7,2.18,1.93,1.55,1.1,1.57,3.46,11.8,7.64,15.5,2.35,1.51,1.9,2.51,1.72,2.03,.53,2.51,6.13,4.57,2.02,2.41,73.8,13,89.9,92,41.7,8.46,2.43,40.7,13.6,2.06,879,705,1603,1203,83.4,128,40.7,3873,2730,562,11686],
+QA:[10.1,74.4,8.16,5.59,1,1.38,2.13,1.96,2.91,11.3,8.43,10.6,2.1,1.67,1.56,1.3,1.04,.99,.35,1.85,6.03,4.91,2.87,2.08,48.8,9.65,63.1,107,130,12.4,.55,27.6,19.6,.55,1798,1146,3567,2564,58.1,89.4,89.4,4172,2623,762,10633],
+SE:[14.2,78.2,11.4,4.82,3.01,2.92,1.7,3.56,4.56,12.9,13,20.1,3.29,2.74,3.08,4.46,1.7,1.77,1.16,2.6,8.31,4.05,2.91,2.54,35.7,28,100,106,42.6,17.3,3.8,87.6,24.5,1.85,967,720,1734,1314,90.3,139,38.7,6105,3967,180,8198],
+GB:[21.3,85.7,10.6,4.93,2.62,1.76,1.67,2.22,4.36,10.8,9.32,15,2.98,1.64,2.78,3.43,1.62,1.61,1.1,3.06,6.29,5.18,2.93,2.49,102,15.9,95.1,104,57.4,15.1,3.59,94.9,24,1.93,1530,1201,2627,2095,176,269,42.1,8953,5429,1814,21784],
+CH:[30.6,109,18.6,6.55,5.33,3.58,2.27,3.66,8.25,24.9,27.7,43.2,3.95,2.25,3.01,5,2.28,2.23,.96,3.42,18.9,5.9,4.78,4.45,146,46.9,137,160,90.4,24.2,4.53,98.6,44.1,2.26,2006,1610,3775,2961,169,259,58.9,16647,8785,2583,27660],
+TR:[7.64,34.9,7.88,3.3,1.32,.76,1.01,1.82,2.07,8.94,4.81,19.5,1.68,2.07,1.13,1.3,.54,.41,.41,1.15,2.35,2.08,1.1,1.28,32.9,6.03,46.1,92,53.9,6.01,.74,33.3,7.9,1.19,502,342,968,647,44.5,68.7,13.1,1801,1046,657,14034]};
+// monnaie locale pour un dollar, le 21 juin 2026
+const FX={DZD:133.6126,EUR:.8713,SAR:3.75,CAD:1.416,CNY:6.7741,EGP:49.9212,AED:3.6725,USD:1,INR:94.4532,JPY:161.2929,KWD:.3079,LYD:6.3569,MAD:9.3124,QAR:3.64,GBP:.7557,SEK:9.5856,CHF:.807,TND:2.9458,TRY:46.4391};
+// rayons : [premier, dernier] dans PROD ; noms dans GN, même ordre
+const GRP=[[5,19],[0,4],[20,25],[30,33],[34,42],[26,29],[43,44]];
+const GN={
+ar:["السوق","المطعم والمقهى","الصحة والعناية","النقل","السكن","الملابس والترفيه","الأطفال"],
+fr:["Au marché","Au restaurant et au café","Santé et soins","Transport","Logement","Vêtements et loisirs","Enfants"],
+en:["Groceries","Restaurants and cafés","Health and care","Transport","Housing","Clothing and leisure","Children"],
+zh:["市场","餐馆与咖啡馆","健康与护理","交通","住房","服装与休闲","儿童"]};
+// "nom|quantité"
+const PROD={
+ar:["غداء في مطعم", "عشاء في مطعم|لشخصين", "وجبة سندويتش|وجبات سريعة", "كابتشينو", "كولا في مطعم|0.5 ل", "خبز|500 غ", "حليب|1 ل", "أرز|1 كغ", "بيض|12", "جبن|1 كغ", "صدر دجاج|1 كغ", "لحم بقري|1 كغ", "تفاح|1 كغ", "موز|1 كغ", "برتقال|1 كغ", "طماطم|1 كغ", "بطاطا|1 كغ", "بصل|1 كغ", "ماء|1 ل", "كولا|2 ل", "دواء الزكام|أسبوع", "شامبو", "ورق حمام|4 لفات", "معجون أسنان", "زيارة طبيب", "حلاقة بسيطة", "جينز ماركة", "حذاء رياضي ماركة", "نادٍ رياضي|شهر", "تذكرة سينما", "تذكرة حافلة", "اشتراك النقل|شهر", "تاكسي|8 كم", "بنزين|1 ل", "إيجار غرفة نوم واحدة، وسط المدينة|40 م²", "إيجار غرفة نوم واحدة، رخيص|40 م²", "إيجار 3 غرف نوم، وسط المدينة|80 م²", "إيجار 3 غرف نوم، رخيص|80 م²", "كهرباء وماء وتدفئة، شخص واحد|شهر", "كهرباء وماء وتدفئة، عائلة|شهر", "إنترنت|شهر", "شراء شقة، وسط المدينة|م²", "شراء منزل، الضواحي|م²", "حضانة|شهر", "مدرسة ابتدائية دولية|سنة"],
+fr:["Déjeuner au restaurant", "Dîner au restaurant|pour 2", "Menu sandwich|fast-food", "Cappuccino", "Cola au restaurant|0,5 L", "Pain|500 g", "Lait|1 L", "Riz|1 kg", "Œufs|12", "Fromage|1 kg", "Blanc de poulet|1 kg", "Viande de bœuf|1 kg", "Pommes|1 kg", "Bananes|1 kg", "Oranges|1 kg", "Tomates|1 kg", "Pommes de terre|1 kg", "Oignons|1 kg", "Eau|1 L", "Cola|2 L", "Médicament rhume|1 semaine", "Shampoing", "Papier toilette|4 rouleaux", "Dentifrice", "Visite chez le médecin", "Coupe de cheveux", "Jean de marque", "Baskets de marque", "Salle de sport|1 mois", "Place de cinéma", "Ticket de bus", "Abonnement transport|1 mois", "Taxi|8 km", "Essence|1 L", "Loyer 1 chambre, centre-ville|40 m²", "Loyer 1 chambre, pas cher|40 m²", "Loyer 3 chambres, centre-ville|80 m²", "Loyer 3 chambres, pas cher|80 m²", "Charges, 1 personne|1 mois", "Charges, famille|1 mois", "Internet|1 mois", "Achat appartement, centre-ville|1 m²", "Achat maison, banlieue|1 m²", "Crèche|1 mois", "École primaire internationale|1 an"],
+en:["Restaurant lunch", "Restaurant dinner|for 2", "Sandwich meal|fast food", "Cappuccino", "Cola, eating out|0.5 L", "Bread|500 g", "Milk|1 L", "Rice|1 kg", "Eggs|12", "Cheese|1 kg", "Chicken breast|1 kg", "Beef|1 kg", "Apples|1 kg", "Bananas|1 kg", "Oranges|1 kg", "Tomatoes|1 kg", "Potatoes|1 kg", "Onions|1 kg", "Water|1 L", "Cola|2 L", "Cold medicine|1 week", "Shampoo", "Toilet paper|4 rolls", "Toothpaste", "Doctor's visit", "Haircut", "Brand jeans", "Brand sneakers", "Gym|1 month", "Cinema ticket", "Bus ticket", "Transport pass|1 month", "Taxi|8 km", "Petrol|1 L", "Rent, 1 bedroom, centre|40 m²", "Rent, 1 bedroom, cheap|40 m²", "Rent, 3 bedrooms, centre|80 m²", "Rent, 3 bedrooms, cheap|80 m²", "Utilities, 1 person|1 month", "Utilities, family|1 month", "Internet|1 month", "Buying a flat, centre|1 m²", "Buying a house, suburbs|1 m²", "Daycare|1 month", "International primary school|1 year"],
+zh:["餐馆午餐", "餐馆晚餐|两人", "三明治套餐|快餐", "卡布奇诺", "餐馆可乐|0.5升", "面包|500克", "牛奶|1升", "大米|1公斤", "鸡蛋|12个", "奶酪|1公斤", "鸡胸肉|1公斤", "牛肉|1公斤", "苹果|1公斤", "香蕉|1公斤", "橙子|1公斤", "西红柿|1公斤", "土豆|1公斤", "洋葱|1公斤", "水|1升", "可乐|2升", "感冒药|1周", "洗发水", "卫生纸|4卷", "牙膏", "看医生", "理发", "品牌牛仔裤", "品牌运动鞋", "健身房|1个月", "电影票", "公交车票", "交通月票|1个月", "出租车|8公里", "汽油|1升", "一居室租金，市中心|40平米", "一居室租金，便宜|40平米", "三居室租金，市中心|80平米", "三居室租金，便宜|80平米", "水电费，单人|1个月", "水电费，家庭|1个月", "互联网|1个月", "买公寓，市中心|每平米", "买房，郊区|每平米", "托儿所|1个月", "国际小学|1年"]};
+const PT={
+ar:{ph:"أسعار الحياة اليومية",pi:"المنتج",pn:"بالخط الكبير: السعر بعملة البلد الآخر حسب سعر الصرف. بالخط الصغير: السعر المحلي. متوسط أسعار وأسعار صرف يونيو 2026. المصدر:"},
+fr:{ph:"Les prix du quotidien, côte à côte",pi:"Produit",pn:"En grand : le prix dans la monnaie de l'autre pays, au taux de change. En petit : le prix local. Prix moyens estimés et taux de juin 2026. Source :"},
+en:{ph:"Everyday prices, side by side",pi:"Item",pn:"Large: the price in the other country's currency, at the exchange rate. Small: the local price. Estimated average prices and rates from June 2026. Source:"},
+zh:{ph:"日常价格对比",pi:"商品",pn:"大字：按汇率换算成另一国货币的价格。小字：当地价格。估算平均价格和汇率均为2026年6月。来源："}};
+for(const l in PT)Object.assign(T[l],PT[l]);
+function prices(A,B){
+  // u : prix en dollars, m : pays dont on prend la monnaie
+  const f=(u,m)=>{const x=u*FX[m.c],d=x<100&&m.c!=="JPY"?2:0;
+    return`<bdi dir="ltr">${x.toLocaleString(T[L].loc,{minimumFractionDigits:d,maximumFractionDigits:d})}</bdi><i>${m.y}</i>`};
+  // en grand : monnaie de l'autre pays ; en petit : prix local
+  const p=(c,o,i)=>{const u=PX[c.id][i];return u==null?"<td>–</td>":`<td>${f(u,o)}${c.c===o.c?"":`<small>${f(u,c)}</small>`}</td>`};
+  $("ph").innerHTML=`<tr><th scope="col">${T[L].pi}</th>${[A,B].map(c=>`<th scope="col">${flag(c)}${c.n}</th>`).join("")}</tr>`;
+  const row=(t,i)=>{const [n,q]=t.split("|");return`<tr><th scope="row">${n}${q?` <small>${q}</small>`:""}</th>${p(A,B,i)}${p(B,A,i)}</tr>`};
+  $("pb").innerHTML=GRP.map(([m,e],g)=>`<tr class="g"><th scope="colgroup" colspan="3">${GN[L][g]}</th></tr>`+PROD[L].slice(m,e+1).map((t,k)=>row(t,m+k)).join("")).join("");
+}
 let L="fr";
+// revenu mensuel moyen par groupe de métiers (CITP-08), monnaie locale ; 0 = tous métiers, s vide = OIT (ILOSTAT)
+const W={"BE": {"y": 2025, "s": "", "0": 6234, "1": 9579, "2": 7164, "3": 6448, "4": 5711, "5": 4475, "7": 5701, "8": 5591, "9": 3803}, "CH": {"y": 2025, "s": "", "0": 6468, "1": 11397, "2": 7995, "3": 6548, "4": 5584, "5": 3766, "7": 5281, "8": 5572, "9": 3604}, "DE": {"y": 2022, "s": "", "0": 4413, "1": 8800, "2": 6012, "3": 4532, "4": 3804, "5": 2769, "7": 3934, "8": 3679, "9": 2354}, "EG": {"y": 2024, "s": "", "0": 4954, "1": 6400, "2": 5304, "3": 5088, "4": 5003, "5": 4180, "7": 5260, "8": 5034, "9": 4381}, "ES": {"y": 2025, "s": "", "0": 3163, "1": 6644, "2": 4423, "3": 3381, "4": 3009, "5": 2197, "7": 2753, "8": 2837, "9": 1980}, "FR": {"y": 2025, "s": "", "0": 2259, "1": 3717, "2": 3020, "3": 2171, "4": 1860, "5": 1563, "7": 2030, "8": 1961, "9": 1333}, "GB": {"y": 2025, "s": "", "0": 3157, "1": 4576, "2": 3871, "3": 3168, "4": 2280, "5": 1953, "7": 2974, "8": 2733, "9": 1504}, "IN": {"y": 2025, "s": "", "0": 22220, "1": 50473, "2": 38298, "3": 26152, "4": 24252, "5": 15575, "7": 16825, "8": 17329, "9": 11530}, "IT": {"y": 2025, "s": "", "0": 3534, "1": 10415, "2": 4457, "3": 4134, "4": 3453, "5": 2527, "7": 3050, "8": 3284, "9": 2183}, "NL": {"y": 2025, "s": "", "0": 5666, "1": 9724, "2": 6797, "3": 5480, "4": 4373, "5": 3347, "7": 4749, "8": 4818, "9": 3049}, "PT": {"y": 2025, "s": "", "0": 1262, "1": 1932, "2": 1703, "3": 1350, "4": 1068, "5": 975, "7": 1054, "8": 1105, "9": 790}, "QA": {"y": 2022, "s": "", "0": 11963, "1": 42687, "2": 26993, "3": 18540, "4": 19156, "5": 6490, "7": 4199, "8": 4150, "9": 3244}, "SA": {"y": 2022, "s": "", "0": 6748, "1": 15654, "2": 11696, "3": 8205, "4": 6456, "5": 3826, "7": 2818, "8": 2506, "9": 2291}, "SE": {"y": 2025, "s": "", "0": 46838, "1": 78855, "2": 52824, "3": 50059, "4": 37328, "5": 33773, "7": 41068, "8": 40053, "9": 27943}, "TN": {"y": 2019, "s": "", "0": 740, "1": 1335, "2": 1166, "3": 879, "4": 784, "5": 656, "7": 605, "8": 564, "9": 501}, "TR": {"y": 2025, "s": "", "0": 39487, "1": 70779, "2": 63271, "3": 46229, "4": 37000, "5": 29187, "7": 30823, "8": 32857, "9": 27026}, "US": {"y": 2025, "s": "", "0": 6273, "1": 10342, "2": 8638, "3": 6509, "4": 4487, "5": 3699, "7": 5382, "8": 4736, "9": 3623}, "CA": {"y": 2025, "s": "StatCan", "0": 5799, "1": 10128, "2": 8214, "4": 5625, "5": 3333, "7": 5872, "8": 5100}, "CN": {"y": 2025, "s": "NBS", "0": 8840, "1": 17501, "2": 12958, "4": 7911, "5": 6655, "8": 6728}, "JP": {"y": 2025, "s": "MHLW", "0": 340600, "1": 591000, "2": 379800, "4": 334100, "5": 261600, "7": 285000, "8": 302300, "9": 255000}, "DZ": {"y": 2022, "s": "ONS", "0": 43500}, "MA": {"y": 2025, "s": "CNSS", "0": 6149}, "LY": {"y": 2025, "s": "Audit Bureau", "0": 2319}, "KW": {"y": 2026, "s": "CSB", "0": 593}};
+const JOB={"ar": ["كل المهن", "مدير", "مهندس، أستاذ، طبيب", "تقني", "موظف مكتب", "بائع، عامل خدمات", null, "عامل ماهر", "سائق، مشغّل آلات", "عامل غير ماهر"], "fr": ["Tous les métiers", "Directeur, manager", "Ingénieur, enseignant, médecin", "Technicien", "Employé de bureau", "Vendeur, serveur", null, "Ouvrier qualifié", "Chauffeur, conducteur de machine", "Ouvrier non qualifié"], "en": ["All jobs", "Manager, director", "Engineer, teacher, doctor", "Technician", "Office clerk", "Sales and service worker", null, "Skilled tradesperson", "Driver, machine operator", "Unskilled worker"], "zh": ["所有职业", "经理、主管", "工程师、教师、医生", "技术员", "办公室职员", "销售与服务人员", null, "技术工人", "司机、机器操作员", "普通工人"]};
+const X={"ar": {"avg": "متوسط الدخل هناك", "job": "المهنة", "ilo": "منظمة العمل الدولية", "nof": "لا يوجد رقم رسمي حديث.", "up": "ما يعادل راتبك أعلى من هذا المتوسط بنسبة", "dn": "ما يعادل راتبك أقل من هذا المتوسط بنسبة", "eq0": "ما يعادل راتبك قريب جدًا من هذا المتوسط.", "all": "متوسط كل المهن"}, "fr": {"avg": "Revenu moyen sur place", "job": "Métier", "ilo": "OIT", "nof": "Pas de chiffre officiel récent.", "up": "Votre équivalent est au-dessus de cette moyenne de", "dn": "Votre équivalent est en dessous de cette moyenne de", "eq0": "Votre équivalent est très proche de cette moyenne.", "all": "moyenne de tous les métiers"}, "en": {"avg": "Average income there", "job": "Job", "ilo": "ILO", "nof": "No recent official figure.", "up": "Your equivalent is above this average by", "dn": "Your equivalent is below this average by", "eq0": "Your equivalent is very close to this average.", "all": "average for all jobs"}, "zh": {"avg": "当地平均收入", "job": "职业", "ilo": "国际劳工组织", "nof": "没有最新的官方数据。", "up": "你的等值工资高于该平均水平", "dn": "你的等值工资低于该平均水平", "eq0": "你的等值工资与该平均水平非常接近。", "all": "所有职业的平均水平"}};
+for(const l in X)Object.assign(T[l],X[l]);
 const $=i=>document.getElementById(i),by=id=>C.find(c=>c.id===id);
-const st={a:"TN",b:"FR"};
+const st={a:"TN",b:"FR",j:"4"};
 const calm=matchMedia("(prefers-reduced-motion:reduce)");
 const parse=t=>{
   t=t.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,",").replace(/[\s\u00a0\u202f'٬]/g,"");
@@ -161,7 +251,7 @@ const val=()=>ex&&ex.t===$("s").value?ex.v:parse($("s").value);
 const fmt=x=>x.toLocaleString(T[L].loc,{maximumFractionDigits:x<100?2:0});
 const flag=c=>`<img class="flag" alt="" src="${src(c.id)}">`;
 const money=(x,c)=>"\u2068\u2066"+fmt(x)+"\u2069\u00a0"+c.y+"\u2069";
-const state=()=>({a:st.a,b:st.b,s:$("s").value,l:L});
+const state=()=>({a:st.a,b:st.b,j:st.j,s:$("s").value,l:L});
 
 // rosace gravée, comme sur un billet de banque
 {
@@ -187,6 +277,16 @@ function show(r,B,anim){
   const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/450)),e=1-(1-p)**3;put(p<1?Math.round(from+(r-from)*e):r);if(p<1)raf=requestAnimationFrame(step)};
   raf=requestAnimationFrame(step);
 }
+const chev='<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>';
+function refs(B,r){
+  $("j").innerHTML=`<span>${JOB[L][st.j]}</span>${chev}`;$("j").setAttribute("aria-label",T[L].job+" : "+JOB[L][st.j]);
+  const w=W[B.id];
+  if(!w){$("rv").innerHTML=`<small>${T[L].nof}</small>`;$("rd").textContent="";return}
+  const own=w[st.j]!==undefined,v=own?w[st.j]:w[0];
+  $("rv").innerHTML=`<bdi dir="ltr">${fmt(v)}</bdi><i>${B.y}</i><small>${own?"":T[L].all+" · "}<bdi>${w.s||T[L].ilo}</bdi> · <bdi>${w.y}</bdi></small>`;
+  const p=Math.round((r/v-1)*100);
+  $("rd").textContent=!(r>0)?"":Math.abs(p)<3?T[L].eq0:`${p>0?T[L].up:T[L].dn} \u2066${Math.abs(p).toLocaleString(T[L].loc)}${L==="fr"||L==="ar"?"\u00a0":""}%\u2069${L==="zh"?"。":"."}`;
+}
 function draw(anim){
   const A=by(st.a),B=by(st.b),s=val(),ok=s>0,r=s*B.k/A.k;
   for(const [i,c] of[["a",A],["b",B]])$(i).innerHTML=flag(c)+`<span>${c.n}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>`;
@@ -195,6 +295,8 @@ function draw(anim){
   show(ok?r:0,B,anim);
   $("say").textContent=ok?T[L].say(money(r,B),B,money(s,A),A):T[L].bad;
   $("all").innerHTML=C.filter(c=>c!==A).map(c=>`<li><button class="row" type="button" data-c="${c.id}" aria-pressed="${c===B}">${flag(c)}<span>${c.n}</span><b><bdi dir="ltr">${ok?fmt(s*c.k/A.k):"–"}</bdi><i>${c.y}</i></b></button></li>`).join("");
+  refs(B,ok?r:0);
+  prices(A,B);
   try{localStorage.setItem("ppa",JSON.stringify(state()))}catch{}
 }
 function lang(l){
@@ -217,7 +319,7 @@ function start(d){
   if(!o)try{o=JSON.parse(localStorage.getItem("ppa"))}catch{}
   o=o||{};
   lang(T[o.l]?o.l:"fr");
-  if(by(o.a))st.a=o.a;if(by(o.b))st.b=o.b;
+  if(JOB.fr[o.j])st.j=String(o.j);if(by(o.a))st.a=o.a;if(by(o.b))st.b=o.b;
   if(typeof o.s==="string"&&o.s)$("s").value=o.s;
   draw();
 }
@@ -226,12 +328,13 @@ function start(d){
 let side="a";
 const plain=t=>t.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655]/g,"").toLowerCase();
 function fill(){
+  if(side==="j"){$("list").innerHTML=JOB[L].map((n,i)=>n?`<li><button class="row" type="button" data-c="${i}" aria-current="${String(i)===st.j}"><span>${n}</span></button></li>`:"").join("");return}
   const q=plain($("q").value.trim());
   const m=C.filter(c=>plain(Object.values(NAMES).map(n=>n[c.id]).join(" ")+" "+c.c+" "+c.y+" "+S[c.c]).includes(q));
   $("list").innerHTML=m.map(c=>`<li><button class="row" type="button" data-c="${c.id}" aria-current="${c.id===st[side]}">${flag(c)}<span>${c.n}</span><em>${c.y===c.c?c.c:c.c+" · "+c.y}</em></button></li>`).join("")||`<li>${T[L].none}</li>`;
 }
-for(const i of["a","b"])$(i).addEventListener("click",()=>{
-  side=i;$("dt").textContent=i==="a"?T[L].from:T[L].to;$("q").value="";fill();$("dlg").showModal();
+for(const i of["a","b","j"])$(i).addEventListener("click",()=>{
+  side=i;$("q").hidden=i==="j";$("dt").textContent=i==="j"?T[L].job:i==="a"?T[L].from:T[L].to;$("q").value="";fill();$("dlg").showModal();
   const cur=$("list").querySelector("[aria-current=true]");cur?.focus();cur?.scrollIntoView({block:"center"});
 });
 $("q").addEventListener("input",fill);
@@ -240,6 +343,7 @@ $("shut").addEventListener("click",()=>$("dlg").close());
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 $("list").addEventListener("click",e=>{
   const x=e.target.closest("button");if(!x)return;
+  if(side==="j"){st.j=x.dataset.c;$("dlg").close();draw();return}
   const o=side==="a"?"b":"a";if(st[o]===x.dataset.c)st[o]=st[side];
   st[side]=x.dataset.c;$("dlg").close();draw(true);
 });
