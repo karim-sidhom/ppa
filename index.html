@@ -4,18 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salaire équivalent PPA</title>
-<meta name="claude:search" content="Calculateur qui convertit un salaire d'un pays vers un autre, dans la monnaie locale, à pouvoir d'achat égal (PPA). On choisit deux pays et un montant, puis on lit l'équivalent et la liste de tous les pays, avec drapeaux et symboles des monnaies. Style luxueux bordeaux et champagne, rosace gravée façon billet de banque. Autres noms : convertisseur de salaire, comparateur de salaires, PPP salary calculator.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500&display=swap">
+<meta name="claude:search" content="Calculateur qui convertit un salaire d'un pays vers un autre, dans la monnaie locale, à pouvoir d'achat égal (PPA). On choisit deux pays et un montant, puis on lit l'équivalent et la liste de tous les pays, en arabe, français, anglais ou chinois, avec drapeaux et symboles des monnaies. Style luxueux bleu roi et or, rosace gravée façon billet de banque. Autres noms : convertisseur de salaire, comparateur de salaires, PPP salary calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Serif+SC&display=swap">
 <style>
 /* Une seule palette, volontairement identique en thème clair et sombre */
-:root{color-scheme:dark;--bg:#2b0813;--deep:#1f050d;--up:#3d1020;--ink:#f8ede3;--soft:#d3b3a8;--metal:#e3c3a1;--line:#e3c3a13d;--didot:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif}
+:root{color-scheme:dark;--bg:#071a3d;--deep:#05132e;--up:#0f2a5c;--ink:#f8f4e9;--soft:#b7c3da;--metal:#e2ba52;--line:#e2ba523d;--didot:"Bodoni Moda",Amiri,"Noto Serif SC",Didot,Georgia,serif;--sans:"Instrument Sans","IBM Plex Sans Arabic",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
 .in{max-width:1080px;margin:0 auto;padding-inline:max(5vw,20px)}
 button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0}
 button{cursor:pointer}
 h1,h2{font-family:var(--didot);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h1,h2,.money input,#res,.row b{font-optical-sizing:none!important;font-variation-settings:"opsz" 7!important}
+:lang(ar) :is(h1,h2){line-height:1.35}
+#lang{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:18px}
+#lang button{min-height:44px;padding:0;color:var(--soft);font-family:var(--sans);border-bottom:1px solid transparent}
+#lang [aria-pressed=true]{color:var(--metal);border-color:var(--metal)}
 .flag{width:30px;height:20px;flex:none;border-radius:2px;box-shadow:0 0 0 1px #ffffff2e}
 :focus-visible{outline:2px solid var(--metal);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -23,17 +27,17 @@ h1,h2,.money input,#res,.row b{font-optical-sizing:none!important;font-variation
 </head>
 <body>
 <style>
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 45%,#5a1730,#2b0813 72%)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 45%,#15439a,#071a3d 72%)}
 .hero .in{position:relative;padding-block:clamp(28px,5vw,56px) clamp(36px,6vw,72px)}
-#ros{position:absolute;width:min(920px,190vw);aspect-ratio:1;right:max(-300px,-62vw);top:50%;transform:translateY(-46%);fill:none;stroke:var(--metal);stroke-width:.5;opacity:.2;pointer-events:none}
+#ros{position:absolute;width:min(920px,190vw);aspect-ratio:1;inset-inline-end:max(-300px,-62vw);top:50%;transform:translateY(-46%);fill:none;stroke:var(--metal);stroke-width:.5;opacity:.2;pointer-events:none}
 h1{font-size:clamp(32px,5vw,48px);margin-bottom:clamp(28px,5vw,52px)}
 .duo{display:grid;gap:22px}
 .lab{display:block;color:var(--soft);font-size:15px;margin-bottom:2px}
-.pick{display:flex;align-items:center;gap:12px;min-height:48px;padding:0;font-size:19px;font-weight:500;text-align:left}
+.pick{display:flex;align-items:center;gap:12px;min-height:48px;padding:0;font-size:19px;font-weight:500;text-align:start}
 .pick svg{width:12px;stroke:var(--metal);fill:none;stroke-width:1.5;transition:transform .2s}
 .pick:hover svg{transform:translateY(2px)}
 .money{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--metal);font-family:var(--didot);line-height:1.1}
-.money i{font:400 22px "Instrument Sans",system-ui,sans-serif;color:var(--metal);white-space:nowrap}
+.money i{font:400 22px var(--sans);color:var(--metal);white-space:nowrap}
 .money input{width:100%;flex:1;padding:6px 0;font-size:40px;line-height:1.1;outline:0}
 .money:focus-within{box-shadow:0 1px 0 var(--metal)}
 .sw{display:flex;align-items:center;gap:16px}
@@ -43,23 +47,25 @@ h1{font-size:clamp(32px,5vw,48px);margin-bottom:clamp(28px,5vw,52px)}
 #swap:hover{background:var(--metal);color:var(--bg)}
 .out{container-type:inline-size}
 #res{margin:10px 0 14px;font-family:var(--didot);font-weight:400;line-height:1;white-space:nowrap;font-size:min(132px,calc(100cqw/(var(--n,6)*.6)))}
-#res i{font:400 .36em "Instrument Sans",system-ui,sans-serif;color:var(--metal);margin-left:.35em}
+#res{background:linear-gradient(170deg,#fff3c4 10%,#e8c25a 48%,#c8942b 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#res i{font:400 .36em var(--sans);color:var(--metal);margin-inline-start:.35em}
 #say{margin:0;font-size:17px;max-width:46ch}
 @media(min-width:860px){.duo{grid-template-columns:minmax(0,4fr) 52px minmax(0,7fr);gap:44px;align-items:start}.sw{flex-direction:column;align-self:stretch}.sw::before,.sw::after{width:1px;height:auto}}
 </style>
 <section class="hero">
   <svg id="ros" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
   <div class="in">
-    <h1>Votre salaire, ailleurs</h1>
+    <div id="lang" role="group" aria-label="Langue"><button type="button" lang="ar" data-l="ar">العربية</button><button type="button" lang="fr" data-l="fr">Français</button><button type="button" lang="en" data-l="en">English</button><button type="button" lang="zh" data-l="zh">中文</button></div>
+    <h1 data-t="title">Votre salaire, ailleurs</h1>
     <div class="duo">
       <div>
-        <span class="lab" id="la">Vous gagnez</span>
+        <span class="lab" data-t="gain">Vous gagnez</span>
         <button class="pick" id="a" type="button" aria-haspopup="dialog"></button>
         <div class="money"><input id="s" type="text" inputmode="decimal" autocomplete="off" aria-label="Salaire" value="1 500"><i id="ca"></i></div>
       </div>
       <div class="sw"><button id="swap" type="button" aria-label="Inverser les deux pays"><svg viewBox="0 0 20 20"><path d="M6 17V3M2.5 6.5 6 3l3.500 3.500M14 3v14M10.500 13.500 14 17l3.500-3.500"/></svg></button></div>
       <div class="out">
-        <span class="lab">L'équivalent</span>
+        <span class="lab" data-t="eq">L'équivalent</span>
         <button class="pick" id="b" type="button" aria-haspopup="dialog"></button>
         <p id="res"></p>
         <p id="say" aria-live="polite"></p>
@@ -73,27 +79,27 @@ h1{font-size:clamp(32px,5vw,48px);margin-bottom:clamp(28px,5vw,52px)}
 h2{font-size:clamp(28px,4vw,38px)}
 .n{color:var(--soft);margin:8px 0 22px}
 #all{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));column-gap:56px}
-.row{width:100%;min-height:60px;display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left;transition:padding .25s,background .25s}
+.row{width:100%;min-height:60px;display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);text-align:start;transition:padding .25s,background .25s}
 .row span{flex:1}
 .row b{font:400 23px/1 var(--didot);white-space:nowrap}
-.row b i{font:400 15px "Instrument Sans",system-ui,sans-serif;color:var(--metal);margin-left:6px}
+.row b i{font:400 15px var(--sans);color:var(--metal);margin-inline-start:6px}
 .row:hover{background:var(--up);padding-inline:12px}
-.row[aria-pressed=true],.row[aria-current=true]{background:var(--metal);color:#2b0813;padding-inline:12px}
-.row[aria-pressed=true] i,.row[aria-current=true] em{color:#2b0813}
+.row[aria-pressed=true],.row[aria-current=true]{background:var(--metal);color:#071a3d;padding-inline:12px}
+.row[aria-pressed=true] i,.row[aria-current=true] em{color:#071a3d}
 footer{background:var(--deep);color:var(--soft);font-size:14px;padding-bottom:32px}
 footer a{color:inherit}
 </style>
 <section class="world"><div class="in">
-  <h2>Le même niveau de vie, dans 24 autres pays</h2>
-  <p class="n">Touchez un pays pour le comparer.</p>
+  <h2 data-t="h2">Le même niveau de vie, dans 24 autres pays</h2>
+  <p class="n" data-t="tap">Touchez un pays pour le comparer.</p>
   <ul id="all"></ul>
 </div></section>
-<footer><div class="in">Source : FMI, <a href="https://www.imf.org/external/datamapper/PPPEX@WEO">PPA 2026</a></div></footer>
+<footer><div class="in"><span data-t="src">Source : FMI,</span> <a data-t="ppp" href="https://www.imf.org/external/datamapper/PPPEX@WEO">PPA 2026</a></div></footer>
 
 <style>
 dialog{width:min(460px,100vw - 24px);height:min(680px,100dvh - 40px);padding:0;border:1px solid var(--metal);background:var(--bg);color:var(--ink);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:#12020acc}
+dialog::backdrop{background:#020817cc}
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 4px}
 .top h2{font-size:26px}
 #shut{min-height:44px;color:var(--metal)}
@@ -104,7 +110,7 @@ dialog::backdrop{background:#12020acc}
 .row em{font-style:normal;color:var(--soft)}
 </style>
 <dialog id="dlg" aria-labelledby="dt">
-  <div class="top"><h2 id="dt"></h2><button id="shut" type="button">Fermer</button></div>
+  <div class="top"><h2 id="dt"></h2><button id="shut" data-t="shut" type="button">Fermer</button></div>
   <input id="q" type="text" placeholder="Pays ou monnaie" aria-label="Chercher un pays ou une monnaie" autocomplete="off">
   <ul id="list"></ul>
 </dialog>
@@ -126,17 +132,36 @@ const C=[
 ["PT","Portugal","au Portugal","EUR",.566],["QA","Qatar","au Qatar","QAR",2.231],["GB","Royaume-Uni","au Royaume-Uni","GBP",.661],
 ["SE","Suède","en Suède","SEK",8.287],["CH","Suisse","en Suisse","CHF",.927],["TN","Tunisie","en Tunisie","TND",.92],["TR","Turquie","en Turquie","TRY",21.055]
 ].map(([id,n,p,c,k])=>({id,n,p,c,k,y:S[c]}));
+// langues : textes, noms de pays, symboles propres à la langue
+const T={
+ar:{loc:"fr-FR",title:"راتبك في بلد آخر",gain:"راتبك",eq:"ما يعادله",swap:"تبديل البلدين",h2:"مستوى المعيشة نفسه في 24 بلدًا آخر",tap:"اختر بلدًا للمقارنة.",src:"المصدر: صندوق النقد الدولي،",ppp:"تعادل القوة الشرائية 2026",from:"بلد الانطلاق",to:"بلد الوصول",shut:"إغلاق",q:"بلد أو عملة",none:"لا يوجد بلد مطابق.",bad:"أدخل راتبًا، مثلًا 1500.",say:(r,B,s,A)=>`للعيش في ${B.n} كما تعيش بـ ${s} في ${A.n}، تحتاج إلى ${r}.`},
+fr:{loc:"fr-FR",title:"Votre salaire, ailleurs",gain:"Vous gagnez",eq:"L'équivalent",swap:"Inverser les deux pays",h2:"Le même niveau de vie, dans 24 autres pays",tap:"Touchez un pays pour le comparer.",src:"Source : FMI,",ppp:"PPA 2026",from:"Pays de départ",to:"Pays d'arrivée",shut:"Fermer",q:"Pays ou monnaie",none:"Aucun pays trouvé.",bad:"Entrez un salaire, par exemple 1500.",say:(r,B,s,A)=>`Avec ${r} ${B.p}, vous vivez comme avec ${s} ${A.p}.`},
+en:{loc:"en-US",title:"Your salary, elsewhere",gain:"You earn",eq:"Equivalent to",swap:"Swap the two countries",h2:"The same standard of living in 24 other countries",tap:"Tap a country to compare it.",src:"Source: IMF,",ppp:"PPP 2026",from:"From",to:"To",shut:"Close",q:"Country or currency",none:"No country found.",bad:"Enter a salary, for example 1500.",say:(r,B,s,A)=>`Earning ${r} in ${the(B)}, you live as you would on ${s} in ${the(A)}.`},
+zh:{loc:"zh-CN",title:"你的工资，换个国家",gain:"你的工资",eq:"相当于",swap:"互换两个国家",h2:"在其他24个国家的同等生活水平",tap:"点选一个国家进行比较。",src:"来源：国际货币基金组织，",ppp:"2026年购买力平价",from:"出发国家",to:"目标国家",shut:"关闭",q:"国家或货币",none:"未找到国家。",bad:"请输入工资，例如 1500。",say:(r,B,s,A)=>`在${B.n}挣 ${r}，生活水平相当于在${A.n}挣 ${s}。`}
+};
+const the=c=>(/^(US|GB|NL|AE)$/.test(c.id)?"the ":"")+c.n;
+const NAMES={
+ar:{DZ:"الجزائر",DE:"ألمانيا",SA:"السعودية",BE:"بلجيكا",CA:"كندا",CN:"الصين",EG:"مصر",AE:"الإمارات",ES:"إسبانيا",US:"الولايات المتحدة",FR:"فرنسا",IN:"الهند",IT:"إيطاليا",JP:"اليابان",KW:"الكويت",LY:"ليبيا",MA:"المغرب",NL:"هولندا",PT:"البرتغال",QA:"قطر",GB:"المملكة المتحدة",SE:"السويد",CH:"سويسرا",TN:"تونس",TR:"تركيا"},
+fr:Object.fromEntries(C.map(c=>[c.id,c.n])),
+en:{DZ:"Algeria",DE:"Germany",SA:"Saudi Arabia",BE:"Belgium",CA:"Canada",CN:"China",EG:"Egypt",AE:"United Arab Emirates",ES:"Spain",US:"United States",FR:"France",IN:"India",IT:"Italy",JP:"Japan",KW:"Kuwait",LY:"Libya",MA:"Morocco",NL:"Netherlands",PT:"Portugal",QA:"Qatar",GB:"United Kingdom",SE:"Sweden",CH:"Switzerland",TN:"Tunisia",TR:"Türkiye"},
+zh:{DZ:"阿尔及利亚",DE:"德国",SA:"沙特阿拉伯",BE:"比利时",CA:"加拿大",CN:"中国",EG:"埃及",AE:"阿联酋",ES:"西班牙",US:"美国",FR:"法国",IN:"印度",IT:"意大利",JP:"日本",KW:"科威特",LY:"利比亚",MA:"摩洛哥",NL:"荷兰",PT:"葡萄牙",QA:"卡塔尔",GB:"英国",SE:"瑞典",CH:"瑞士",TN:"突尼斯",TR:"土耳其"}
+};
+const SYM={ar:{TND:"د.ت",DZD:"د.ج",SAR:"ر.س",EGP:"ج.م",AED:"د.إ",KWD:"د.ك",LYD:"د.ل",MAD:"د.م",QAR:"ر.ق"},en:{CAD:"CA$"},zh:{CAD:"CA$"}};
+let L="fr";
 const $=i=>document.getElementById(i),by=id=>C.find(c=>c.id===id);
 const st={a:"TN",b:"FR"};
 const calm=matchMedia("(prefers-reduced-motion:reduce)");
-const parse=t=>{t=t.replace(/[\s\u00a0\u202f']/g,"");if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");t=t.replace(",",".");return /^\d*\.?\d+$|^\d+\.$/.test(t)?+t:NaN};
+const parse=t=>{
+  t=t.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,",").replace(/[\s\u00a0\u202f'٬]/g,"");
+  const k=T[L].loc==="fr-FR"?".":","; // séparateur de milliers de la langue
+  if((k==="."?/^\d{1,3}(\.\d{3})+(,\d+)?$/:/^\d{1,3}(,\d{3})+(\.\d+)?$/).test(t))t=t.split(k).join("");
+  t=t.replace(",",".");return /^\d*\.?\d+$|^\d+\.$/.test(t)?+t:NaN};
 let ex=null; // valeur exacte après une inversion, pour ne pas cumuler les arrondis
 const val=()=>ex&&ex.t===$("s").value?ex.v:parse($("s").value);
-const fmt=x=>x.toLocaleString("fr-FR",{maximumFractionDigits:x<100?2:0});
-const num=x=>x.toLocaleString("fr-FR",{maximumFractionDigits:3});
+const fmt=x=>x.toLocaleString(T[L].loc,{maximumFractionDigits:x<100?2:0});
 const flag=c=>`<img class="flag" alt="" src="${src(c.id)}">`;
-const money=(x,c)=>fmt(x)+"\u00a0"+c.y;
-const state=()=>({a:st.a,b:st.b,s:$("s").value});
+const money=(x,c)=>"\u2068\u2066"+fmt(x)+"\u2069\u00a0"+c.y+"\u2069";
+const state=()=>({a:st.a,b:st.b,s:$("s").value,l:L});
 
 // rosace gravée, comme sur un billet de banque
 {
@@ -155,7 +180,7 @@ function show(r,B,anim){
   const el=$("res");
   if(!(r>0)){el.textContent="–";shown=0;return}
   el.style.setProperty("--n",Math.max(5,fmt(r).length+B.y.length*.45+.6));
-  const put=x=>{el.innerHTML=fmt(x)+`<i>${B.y}</i>`};
+  const put=x=>{el.innerHTML=`<bdi dir="ltr">${fmt(x)}</bdi>`+`<i>${B.y}</i>`};
   const from=shown;shown=r;
   if(!anim||calm.matches||document.hidden)return put(r);
   const t0=performance.now();
@@ -165,17 +190,33 @@ function show(r,B,anim){
 function draw(anim){
   const A=by(st.a),B=by(st.b),s=val(),ok=s>0,r=s*B.k/A.k;
   for(const [i,c] of[["a",A],["b",B]])$(i).innerHTML=flag(c)+`<span>${c.n}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>`;
-  $("a").setAttribute("aria-label","Pays de départ : "+A.n);$("b").setAttribute("aria-label","Pays d'arrivée : "+B.n);
+  $("a").setAttribute("aria-label",T[L].from+" : "+A.n);$("b").setAttribute("aria-label",T[L].to+" : "+B.n);
   $("ca").textContent=A.y;
   show(ok?r:0,B,anim);
-  $("say").textContent=ok?`Avec ${money(r,B)} ${B.p}, vous vivez comme avec ${money(s,A)} ${A.p}.`:"Entrez un salaire, par exemple 1500.";
-  $("all").innerHTML=C.filter(c=>c!==A).map(c=>`<li><button class="row" type="button" data-c="${c.id}" aria-pressed="${c===B}">${flag(c)}<span>${c.n}</span><b>${ok?fmt(s*c.k/A.k):"–"}<i>${c.y}</i></b></button></li>`).join("");
+  $("say").textContent=ok?T[L].say(money(r,B),B,money(s,A),A):T[L].bad;
+  $("all").innerHTML=C.filter(c=>c!==A).map(c=>`<li><button class="row" type="button" data-c="${c.id}" aria-pressed="${c===B}">${flag(c)}<span>${c.n}</span><b><bdi dir="ltr">${ok?fmt(s*c.k/A.k):"–"}</bdi><i>${c.y}</i></b></button></li>`).join("");
   try{localStorage.setItem("ppa",JSON.stringify(state()))}catch{}
 }
+function lang(l){
+  L=l;const h=document.documentElement;h.lang=l==="zh"?"zh-Hans":l;h.dir=l==="ar"?"rtl":"ltr";
+  for(const e of document.querySelectorAll("[data-t]"))e.textContent=T[l][e.dataset.t];
+  for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===l);
+  $("s").setAttribute("aria-label",T[l].gain);$("swap").setAttribute("aria-label",T[l].swap);
+  $("q").placeholder=T[l].q;$("q").setAttribute("aria-label",T[l].q);
+  for(const c of C){c.n=NAMES[l][c.id];c.y=SYM[l]?.[c.c]||S[c.c]}
+  C.sort((a,b)=>a.n.localeCompare(b.n,l));
+}
+$("lang").addEventListener("click",e=>{
+  const x=e.target.closest("button");if(!x)return;
+  const v=val();lang(x.dataset.l);
+  if(v>0){$("s").value=fmt(v);ex={t:$("s").value,v}}
+  draw();
+});
 function start(d){
   let o=d&&d.a?d:null;
   if(!o)try{o=JSON.parse(localStorage.getItem("ppa"))}catch{}
   o=o||{};
+  lang(T[o.l]?o.l:"fr");
   if(by(o.a))st.a=o.a;if(by(o.b))st.b=o.b;
   if(typeof o.s==="string"&&o.s)$("s").value=o.s;
   draw();
@@ -183,14 +224,14 @@ function start(d){
 
 // choix du pays
 let side="a";
-const plain=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const plain=t=>t.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655]/g,"").toLowerCase();
 function fill(){
   const q=plain($("q").value.trim());
-  const m=C.filter(c=>plain(c.n+" "+c.c+" "+c.y).includes(q));
-  $("list").innerHTML=m.map(c=>`<li><button class="row" type="button" data-c="${c.id}" aria-current="${c.id===st[side]}">${flag(c)}<span>${c.n}</span><em>${c.y===c.c?c.c:c.c+" · "+c.y}</em></button></li>`).join("")||"<li>Aucun pays trouvé.</li>";
+  const m=C.filter(c=>plain(Object.values(NAMES).map(n=>n[c.id]).join(" ")+" "+c.c+" "+c.y+" "+S[c.c]).includes(q));
+  $("list").innerHTML=m.map(c=>`<li><button class="row" type="button" data-c="${c.id}" aria-current="${c.id===st[side]}">${flag(c)}<span>${c.n}</span><em>${c.y===c.c?c.c:c.c+" · "+c.y}</em></button></li>`).join("")||`<li>${T[L].none}</li>`;
 }
 for(const i of["a","b"])$(i).addEventListener("click",()=>{
-  side=i;$("dt").textContent=i==="a"?"Pays de départ":"Pays d'arrivée";$("q").value="";fill();$("dlg").showModal();
+  side=i;$("dt").textContent=i==="a"?T[L].from:T[L].to;$("q").value="";fill();$("dlg").showModal();
   const cur=$("list").querySelector("[aria-current=true]");cur?.focus();cur?.scrollIntoView({block:"center"});
 });
 $("q").addEventListener("input",fill);
@@ -204,7 +245,7 @@ $("list").addEventListener("click",e=>{
 });
 
 $("s").addEventListener("input",()=>draw());
-$("s").addEventListener("blur",()=>{const v=parse($("s").value);if(v>0&&!(ex&&ex.t===$("s").value)){$("s").value=v.toLocaleString("fr-FR",{maximumFractionDigits:2})}});
+$("s").addEventListener("blur",()=>{const v=parse($("s").value);if(v>0&&!(ex&&ex.t===$("s").value)){$("s").value=v.toLocaleString(T[L].loc,{maximumFractionDigits:2})}});
 $("swap").addEventListener("click",()=>{
   const s=val();
   if(s>0){const r=s*by(st.b).k/by(st.a).k;$("s").value=fmt(r);ex={t:$("s").value,v:r}}
