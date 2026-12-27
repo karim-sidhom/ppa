@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salaire équivalent PPA</title>
-<meta name="claude:search" content="Calculateur qui convertit un salaire d'un pays vers un autre, dans la monnaie locale, à pouvoir d'achat égal (PPA). On choisit deux pays et un montant, puis on lit l'équivalent, le revenu moyen d'un métier sur place, 45 prix courants (pain, sandwich, café, loyer, transport, santé) dans les deux monnaies et la liste de tous les pays, en arabe, français, anglais ou chinois, avec drapeaux et symboles des monnaies. Style luxueux bleu roi et or, rosace gravée façon billet de banque. Autres noms : convertisseur de salaire, comparateur de salaires, PPP salary calculator.">
+<meta name="claude:search" content="Calculateur qui convertit un salaire d'un pays vers un autre, dans la monnaie locale, à pouvoir d'achat égal (PPA). On choisit deux pays et un montant, puis on lit l'équivalent, 45 prix courants (pain, sandwich, café, loyer, transport, santé) dans les deux monnaies et la liste de tous les pays, en arabe, français, anglais ou chinois, avec drapeaux et symboles des monnaies. Style luxueux bleu roi et or, rosace gravée façon billet de banque. Autres noms : convertisseur de salaire, comparateur de salaires, PPP salary calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Serif+SC&display=swap">
 <style>
 /* Une seule palette, volontairement identique en thème clair et sombre */
@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);o
 button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0}
 button{cursor:pointer}
 h1,h2{font-family:var(--didot);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1,h2,.money input,#res,#rv,.row b{font-optical-sizing:none!important;font-variation-settings:"opsz" 7!important}
+h1,h2,.money input,#res,.row b{font-optical-sizing:none!important;font-variation-settings:"opsz" 7!important}
 :lang(ar) :is(h1,h2){line-height:1.35}
 #lang{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:18px}
 #lang button{min-height:44px;padding:0;color:var(--soft);font-family:var(--sans);border-bottom:1px solid transparent}
@@ -50,12 +50,6 @@ h1{font-size:clamp(32px,5vw,48px);margin-bottom:clamp(28px,5vw,52px)}
 #res{background:linear-gradient(170deg,#fff3c4 10%,#e8c25a 48%,#c8942b 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #res i{font:400 .36em var(--sans);color:var(--metal);margin-inline-start:.35em}
 #say{margin:0;font-size:17px;max-width:46ch}
-.ref{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
-#rv{margin:2px 0 6px;font-family:var(--didot);font-size:38px;line-height:1.1}
-#rv i{font:400 .55em var(--sans);color:var(--metal);margin-inline-start:.4em}
-#rv small,#rd{font:400 15px/1.5 var(--sans);color:var(--soft)}
-#rv small{display:block;margin-top:4px}
-#rd{margin:0;color:var(--ink)}
 .prix{margin-top:clamp(36px,6vw,64px)}
 .prix h2{font-size:clamp(26px,3.4vw,34px)}
 .prix table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
@@ -90,9 +84,6 @@ h1{font-size:clamp(32px,5vw,48px);margin-bottom:clamp(28px,5vw,52px)}
         <button class="pick" id="b" type="button" aria-haspopup="dialog"></button>
         <p id="res"></p>
         <p id="say" aria-live="polite"></p>
-        <div class="ref"><span class="lab" data-t="avg">Revenu moyen sur place</span>
-          <button class="pick" id="j" type="button" aria-haspopup="dialog"></button>
-          <p id="rv"></p><p id="rd"></p></div>
       </div>
     </div>
     <div class="prix"><h2 data-t="ph">Les prix du quotidien, côte à côte</h2>
@@ -121,7 +112,7 @@ footer a{color:inherit}
   <p class="n" data-t="tap">Touchez un pays pour le comparer.</p>
   <ul id="all"></ul>
 </div></section>
-<footer><div class="in"><span data-t="src">Source : FMI,</span> <a data-t="ppp" href="https://www.imf.org/external/datamapper/PPPEX@WEO">PPA 2026</a> · <a href="https://ilostat.ilo.org/topics/wages/">ILOSTAT</a></div></footer>
+<footer><div class="in"><span data-t="src">Source : FMI,</span> <a data-t="ppp" href="https://www.imf.org/external/datamapper/PPPEX@WEO">PPA 2026</a></div></footer>
 
 <style>
 dialog{width:min(460px,100vw - 24px);height:min(680px,100dvh - 40px);padding:0;border:1px solid var(--metal);background:var(--bg);color:var(--ink);overflow:hidden}
@@ -233,13 +224,8 @@ function prices(A,B){
   $("pb").innerHTML=GRP.map(([m,e],g)=>`<tr class="g"><th scope="colgroup" colspan="3">${GN[L][g]}</th></tr>`+PROD[L].slice(m,e+1).map((t,k)=>row(t,m+k)).join("")).join("");
 }
 let L="fr";
-// revenu mensuel moyen par groupe de métiers (CITP-08), monnaie locale ; 0 = tous métiers, s vide = OIT (ILOSTAT)
-const W={"BE": {"y": 2025, "s": "", "0": 6234, "1": 9579, "2": 7164, "3": 6448, "4": 5711, "5": 4475, "7": 5701, "8": 5591, "9": 3803}, "CH": {"y": 2025, "s": "", "0": 6468, "1": 11397, "2": 7995, "3": 6548, "4": 5584, "5": 3766, "7": 5281, "8": 5572, "9": 3604}, "DE": {"y": 2022, "s": "", "0": 4413, "1": 8800, "2": 6012, "3": 4532, "4": 3804, "5": 2769, "7": 3934, "8": 3679, "9": 2354}, "EG": {"y": 2024, "s": "", "0": 4954, "1": 6400, "2": 5304, "3": 5088, "4": 5003, "5": 4180, "7": 5260, "8": 5034, "9": 4381}, "ES": {"y": 2025, "s": "", "0": 3163, "1": 6644, "2": 4423, "3": 3381, "4": 3009, "5": 2197, "7": 2753, "8": 2837, "9": 1980}, "FR": {"y": 2025, "s": "", "0": 2259, "1": 3717, "2": 3020, "3": 2171, "4": 1860, "5": 1563, "7": 2030, "8": 1961, "9": 1333}, "GB": {"y": 2025, "s": "", "0": 3157, "1": 4576, "2": 3871, "3": 3168, "4": 2280, "5": 1953, "7": 2974, "8": 2733, "9": 1504}, "IN": {"y": 2025, "s": "", "0": 22220, "1": 50473, "2": 38298, "3": 26152, "4": 24252, "5": 15575, "7": 16825, "8": 17329, "9": 11530}, "IT": {"y": 2025, "s": "", "0": 3534, "1": 10415, "2": 4457, "3": 4134, "4": 3453, "5": 2527, "7": 3050, "8": 3284, "9": 2183}, "NL": {"y": 2025, "s": "", "0": 5666, "1": 9724, "2": 6797, "3": 5480, "4": 4373, "5": 3347, "7": 4749, "8": 4818, "9": 3049}, "PT": {"y": 2025, "s": "", "0": 1262, "1": 1932, "2": 1703, "3": 1350, "4": 1068, "5": 975, "7": 1054, "8": 1105, "9": 790}, "QA": {"y": 2022, "s": "", "0": 11963, "1": 42687, "2": 26993, "3": 18540, "4": 19156, "5": 6490, "7": 4199, "8": 4150, "9": 3244}, "SA": {"y": 2022, "s": "", "0": 6748, "1": 15654, "2": 11696, "3": 8205, "4": 6456, "5": 3826, "7": 2818, "8": 2506, "9": 2291}, "SE": {"y": 2025, "s": "", "0": 46838, "1": 78855, "2": 52824, "3": 50059, "4": 37328, "5": 33773, "7": 41068, "8": 40053, "9": 27943}, "TN": {"y": 2019, "s": "", "0": 740, "1": 1335, "2": 1166, "3": 879, "4": 784, "5": 656, "7": 605, "8": 564, "9": 501}, "TR": {"y": 2025, "s": "", "0": 39487, "1": 70779, "2": 63271, "3": 46229, "4": 37000, "5": 29187, "7": 30823, "8": 32857, "9": 27026}, "US": {"y": 2025, "s": "", "0": 6273, "1": 10342, "2": 8638, "3": 6509, "4": 4487, "5": 3699, "7": 5382, "8": 4736, "9": 3623}, "CA": {"y": 2025, "s": "StatCan", "0": 5799, "1": 10128, "2": 8214, "4": 5625, "5": 3333, "7": 5872, "8": 5100}, "CN": {"y": 2025, "s": "NBS", "0": 8840, "1": 17501, "2": 12958, "4": 7911, "5": 6655, "8": 6728}, "JP": {"y": 2025, "s": "MHLW", "0": 340600, "1": 591000, "2": 379800, "4": 334100, "5": 261600, "7": 285000, "8": 302300, "9": 255000}, "DZ": {"y": 2022, "s": "ONS", "0": 43500}, "MA": {"y": 2025, "s": "CNSS", "0": 6149}, "LY": {"y": 2025, "s": "Audit Bureau", "0": 2319}, "KW": {"y": 2026, "s": "CSB", "0": 593}};
-const JOB={"ar": ["كل المهن", "مدير", "مهندس، أستاذ، طبيب", "تقني", "موظف مكتب", "بائع، عامل خدمات", null, "عامل ماهر", "سائق، مشغّل آلات", "عامل غير ماهر"], "fr": ["Tous les métiers", "Directeur, manager", "Ingénieur, enseignant, médecin", "Technicien", "Employé de bureau", "Vendeur, serveur", null, "Ouvrier qualifié", "Chauffeur, conducteur de machine", "Ouvrier non qualifié"], "en": ["All jobs", "Manager, director", "Engineer, teacher, doctor", "Technician", "Office clerk", "Sales and service worker", null, "Skilled tradesperson", "Driver, machine operator", "Unskilled worker"], "zh": ["所有职业", "经理、主管", "工程师、教师、医生", "技术员", "办公室职员", "销售与服务人员", null, "技术工人", "司机、机器操作员", "普通工人"]};
-const X={"ar": {"avg": "متوسط الدخل هناك", "job": "المهنة", "ilo": "منظمة العمل الدولية", "nof": "لا يوجد رقم رسمي حديث.", "up": "ما يعادل راتبك أعلى من هذا المتوسط بنسبة", "dn": "ما يعادل راتبك أقل من هذا المتوسط بنسبة", "eq0": "ما يعادل راتبك قريب جدًا من هذا المتوسط.", "all": "متوسط كل المهن"}, "fr": {"avg": "Revenu moyen sur place", "job": "Métier", "ilo": "OIT", "nof": "Pas de chiffre officiel récent.", "up": "Votre équivalent est au-dessus de cette moyenne de", "dn": "Votre équivalent est en dessous de cette moyenne de", "eq0": "Votre équivalent est très proche de cette moyenne.", "all": "moyenne de tous les métiers"}, "en": {"avg": "Average income there", "job": "Job", "ilo": "ILO", "nof": "No recent official figure.", "up": "Your equivalent is above this average by", "dn": "Your equivalent is below this average by", "eq0": "Your equivalent is very close to this average.", "all": "average for all jobs"}, "zh": {"avg": "当地平均收入", "job": "职业", "ilo": "国际劳工组织", "nof": "没有最新的官方数据。", "up": "你的等值工资高于该平均水平", "dn": "你的等值工资低于该平均水平", "eq0": "你的等值工资与该平均水平非常接近。", "all": "所有职业的平均水平"}};
-for(const l in X)Object.assign(T[l],X[l]);
 const $=i=>document.getElementById(i),by=id=>C.find(c=>c.id===id);
-const st={a:"TN",b:"FR",j:"4"};
+const st={a:"TN",b:"FR"};
 const calm=matchMedia("(prefers-reduced-motion:reduce)");
 const parse=t=>{
   t=t.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,",").replace(/[\s\u00a0\u202f'٬]/g,"");
@@ -251,7 +237,7 @@ const val=()=>ex&&ex.t===$("s").value?ex.v:parse($("s").value);
 const fmt=x=>x.toLocaleString(T[L].loc,{maximumFractionDigits:x<100?2:0});
 const flag=c=>`<img class="flag" alt="" src="${src(c.id)}">`;
 const money=(x,c)=>"\u2068\u2066"+fmt(x)+"\u2069\u00a0"+c.y+"\u2069";
-const state=()=>({a:st.a,b:st.b,j:st.j,s:$("s").value,l:L});
+const state=()=>({a:st.a,b:st.b,s:$("s").value,l:L});
 
 // rosace gravée, comme sur un billet de banque
 {
@@ -277,16 +263,6 @@ function show(r,B,anim){
   const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/450)),e=1-(1-p)**3;put(p<1?Math.round(from+(r-from)*e):r);if(p<1)raf=requestAnimationFrame(step)};
   raf=requestAnimationFrame(step);
 }
-const chev='<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>';
-function refs(B,r){
-  $("j").innerHTML=`<span>${JOB[L][st.j]}</span>${chev}`;$("j").setAttribute("aria-label",T[L].job+" : "+JOB[L][st.j]);
-  const w=W[B.id];
-  if(!w){$("rv").innerHTML=`<small>${T[L].nof}</small>`;$("rd").textContent="";return}
-  const own=w[st.j]!==undefined,v=own?w[st.j]:w[0];
-  $("rv").innerHTML=`<bdi dir="ltr">${fmt(v)}</bdi><i>${B.y}</i><small>${own?"":T[L].all+" · "}<bdi>${w.s||T[L].ilo}</bdi> · <bdi>${w.y}</bdi></small>`;
-  const p=Math.round((r/v-1)*100);
-  $("rd").textContent=!(r>0)?"":Math.abs(p)<3?T[L].eq0:`${p>0?T[L].up:T[L].dn} \u2066${Math.abs(p).toLocaleString(T[L].loc)}${L==="fr"||L==="ar"?"\u00a0":""}%\u2069${L==="zh"?"。":"."}`;
-}
 function draw(anim){
   const A=by(st.a),B=by(st.b),s=val(),ok=s>0,r=s*B.k/A.k;
   for(const [i,c] of[["a",A],["b",B]])$(i).innerHTML=flag(c)+`<span>${c.n}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>`;
@@ -295,7 +271,6 @@ function draw(anim){
   show(ok?r:0,B,anim);
   $("say").textContent=ok?T[L].say(money(r,B),B,money(s,A),A):T[L].bad;
   $("all").innerHTML=C.filter(c=>c!==A).map(c=>`<li><button class="row" type="button" data-c="${c.id}" aria-pressed="${c===B}">${flag(c)}<span>${c.n}</span><b><bdi dir="ltr">${ok?fmt(s*c.k/A.k):"–"}</bdi><i>${c.y}</i></b></button></li>`).join("");
-  refs(B,ok?r:0);
   prices(A,B);
   try{localStorage.setItem("ppa",JSON.stringify(state()))}catch{}
 }
@@ -319,7 +294,7 @@ function start(d){
   if(!o)try{o=JSON.parse(localStorage.getItem("ppa"))}catch{}
   o=o||{};
   lang(T[o.l]?o.l:"fr");
-  if(JOB.fr[o.j])st.j=String(o.j);if(by(o.a))st.a=o.a;if(by(o.b))st.b=o.b;
+  if(by(o.a))st.a=o.a;if(by(o.b))st.b=o.b;
   if(typeof o.s==="string"&&o.s)$("s").value=o.s;
   draw();
 }
@@ -328,13 +303,12 @@ function start(d){
 let side="a";
 const plain=t=>t.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655]/g,"").toLowerCase();
 function fill(){
-  if(side==="j"){$("list").innerHTML=JOB[L].map((n,i)=>n?`<li><button class="row" type="button" data-c="${i}" aria-current="${String(i)===st.j}"><span>${n}</span></button></li>`:"").join("");return}
   const q=plain($("q").value.trim());
   const m=C.filter(c=>plain(Object.values(NAMES).map(n=>n[c.id]).join(" ")+" "+c.c+" "+c.y+" "+S[c.c]).includes(q));
   $("list").innerHTML=m.map(c=>`<li><button class="row" type="button" data-c="${c.id}" aria-current="${c.id===st[side]}">${flag(c)}<span>${c.n}</span><em>${c.y===c.c?c.c:c.c+" · "+c.y}</em></button></li>`).join("")||`<li>${T[L].none}</li>`;
 }
-for(const i of["a","b","j"])$(i).addEventListener("click",()=>{
-  side=i;$("q").hidden=i==="j";$("dt").textContent=i==="j"?T[L].job:i==="a"?T[L].from:T[L].to;$("q").value="";fill();$("dlg").showModal();
+for(const i of["a","b"])$(i).addEventListener("click",()=>{
+  side=i;$("dt").textContent=i==="a"?T[L].from:T[L].to;$("q").value="";fill();$("dlg").showModal();
   const cur=$("list").querySelector("[aria-current=true]");cur?.focus();cur?.scrollIntoView({block:"center"});
 });
 $("q").addEventListener("input",fill);
@@ -343,7 +317,6 @@ $("shut").addEventListener("click",()=>$("dlg").close());
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 $("list").addEventListener("click",e=>{
   const x=e.target.closest("button");if(!x)return;
-  if(side==="j"){st.j=x.dataset.c;$("dlg").close();draw();return}
   const o=side==="a"?"b":"a";if(st[o]===x.dataset.c)st[o]=st[side];
   st[side]=x.dataset.c;$("dlg").close();draw(true);
 });
